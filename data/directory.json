@@ -2,7 +2,7 @@
   "schema_version": "freedom.source-directory/v1",
   "organization": "FreeTWAI",
   "projects": [
-    { "repository": "freedom-platform", "name": "共同平台", "description": "會員定位、公會、供貨、零售、開源作品與行銷的共同 API、資料庫及會員工作台。會員分享的活動、Repo、遊戲或商品（不必在平台上，也可以只是站外連結）各自是一個物件：第一位分享者是它的公會長，物件下有群組與討論區，並可歸入公會分類。", "scope": "可運行的內部預覽；正式產品仍在建置。物件社群已隨 0.14.0 部署到 freetwai.com，0.14.1 修補版也已上線；LINE 官方帳號入口（LIFF 登入與圖文選單）的程式已隨版發布，預設關閉，尚未啟用。" },
+    { "repository": "freedom-platform", "name": "共同平台", "description": "會員定位、公會、供貨、零售、開源作品與行銷的共同 API、資料庫及會員工作台。會員分享的活動、Repo、遊戲或商品（不必在平台上，也可以只是站外連結）各自是一個物件：第一位分享者是它的公會長，物件下有群組與討論區，並可歸入公會分類。", "scope": "會員工作台可在 freetwai.com 使用。0.15.0 新增「我的內容」分頁與篩選，遊戲貼文也能單獨重試來源登記。LINE 登入、圖文選單與通知預設關閉，尚未啟用。買家結帳與代收款仍為預覽。" },
     { "repository": "freedom-agent-kit", "name": "Agent 協作工具", "description": "使用固定版本協定與平台互動的 CLI／Agent 接線起點。", "scope": "原始碼與協定用戶端；授權由平台決定。" },
     { "repository": "freedom-storefront", "name": "商店模板", "description": "零售商商品展示與商店接線範本。", "scope": "內部預覽模板；尚未啟用真實結帳。" },
     { "repository": "freedom-growth-automation", "name": "行銷與媒體工具", "description": "行銷草稿與平台 API 接線；後續容納發布及媒體工作器。", "scope": "原始碼起點；尚未串接真實社群發布與媒體供應商。" },
