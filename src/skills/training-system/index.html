@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Training System 開源內訓系統｜自由工坊技能書</title>
+<meta name="description" content="工單開 120 件，推車上只有 108 件。哪些貨可以放行？試做一堂 SCORM 交班課，看看 Training System 怎麼分開追蹤出席、完課與考試成績。">
+<link rel="canonical" href="https://freetwai.github.io/skills/training-system/">
+<link rel="icon" href="workshop-icon.png">
+<meta property="og:site_name" content="自由工坊 FreeTWAI">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://freetwai.github.io/skills/training-system/">
+<meta property="og:title" content="工單開 120 件，推車上只有 108 件。哪些貨可以放行？">
+<meta property="og:description" content="Training System 開源內訓系統。用瀏覽器試做交班課，再挑戰一張不同的工單。附繁中示範與 GitHub 原始碼。">
+<meta property="og:image" content="https://freetwai.github.io/skills/training-system/share.png">
+<meta property="og:image:alt" content="Training System 交班練習，工單 120 件和推車 108 件的落差">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10344c;--teal:#096b62;--muted:#456374;--line:#cfdfdf;--bg:#f1f7f6}
+body{margin:0;color:var(--ink);background:white;font:17px/1.8 system-ui,"Noto Sans CJK TC",sans-serif}
+.wrap{width:min(1120px,90%);margin:auto}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b3610f;outline-offset:5px}
+img{width:100%;height:auto;display:block}
+nav,.brand,.actions,.foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+nav,.foot{justify-content:space-between}
+nav{min-height:78px;font-size:15px;font-weight:700}
+.brand{gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;border-radius:9px}
+header{background:var(--bg);border-block:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:5%;align-items:center;padding-block:62px}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:750;letter-spacing:.07em;margin:0 0 14px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(34px,4.1vw,53px);line-height:1.13;letter-spacing:-.045em}
+h1 small{display:block;font-size:.52em;margin-top:10px;letter-spacing:.025em}
+.hook{font-weight:750;font-size:clamp(20px,2.05vw,26px);line-height:1.52;margin:28px 0 12px}
+.hook strong{color:var(--teal);font-size:1.18em;font-variant-numeric:tabular-nums}
+p{color:var(--muted);text-wrap:pretty}
+.actions{gap:12px;margin:26px 0 12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:10px 17px;border:1px solid #91b5b3;border-radius:9px;background:white;color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;min-height:48px}
+.btn:hover{background:#e5f5f2;border-color:var(--teal)}
+.primary{background:var(--teal);color:white;border-color:transparent}
+.primary:hover{color:white;background:#08584f}
+.note,figcaption,footer{font-size:14px;color:var(--muted)}
+.shot{display:block;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:white;box-shadow:0 14px 32px #10344c12}
+.shot:hover{border-color:var(--teal)}
+figcaption{text-align:center;margin-top:14px}
+section{padding-block:56px}
+h2{font-size:clamp(25px,2.9vw,34px);letter-spacing:-.02em;line-height:1.35;text-wrap:balance}
+h3{line-height:1.5;font-size:20px;margin:12px 0 7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px;padding-inline-start:0}
+ol{list-style:none;margin-bottom:0}
+li{border-top:2px solid #8bc5bb;padding-top:12px}
+li b{font:700 15px/1.4 ui-monospace,monospace;color:var(--teal)}
+li h3{margin-top:4px}
+details{background:var(--bg);border-radius:12px;margin-top:26px;padding:12px 20px}
+summary{font-weight:700;color:var(--teal);cursor:pointer;line-height:1.55;padding:10px 0}
+details p{margin:8px 0}
+.gallery{border-top:1px solid var(--line)}
+.gallery .shot{box-shadow:none}
+.gallery article{min-width:0}
+.overview{margin-top:30px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.start{color:white;background:var(--ink)}
+.start p{color:#d6e8ed;max-width:46em;margin-top:15px}
+.start .primary{background:#b8f1dd;color:#123e38}
+.start .primary:hover{background:#ddfff1}
+.start .note a{color:inherit}
+footer{padding:24px 0}
+@media(max-width:840px){
+ .hero,.grid{grid-template-columns:1fr;gap:24px}
+ .hero,section{padding-block:36px}
+ nav{min-height:65px;gap:8px;font-size:14px}
+ .brand img{width:32px}
+ .hero figure,.gallery .shot{max-width:550px;margin:auto}
+ .gallery article{display:grid;grid-template-columns:minmax(110px,36%) 1fr;align-items:center;gap:18px}
+ .gallery h3{margin-top:0}
+ .hook{margin-top:21px}
+ .actions{margin-top:20px}
+ .btn{font-size:15px;padding:10px 13px}
+}
+@media(max-width:400px){body{font-size:16px}.actions{gap:9px}.btn{font-size:14px;padding:10px 11px}.gallery article{gap:12px}.gallery h3{font-size:18px}}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="網站導覽">
+  <a class="brand" href="../../"><img src="workshop-icon.png" width="192" height="192" alt="">自由工坊 · 技能書</a>
+  <a href="https://teddashh.github.io/Training-System/demo/?lang=en&amp;course=handover" lang="en">English demo ↗</a>
+</nav>
+<main>
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">社畜救星 · 12 天開源分享　01 / 12</p>
+      <h1>Training System<small>開源內訓系統</small></h1>
+      <p class="hook">工單開 <strong>120</strong> 件，推車上只有 <strong>108</strong> 件。<br>哪些貨可以放行，你敢簽名嗎？</p>
+      <p>試做「消失的十二件」。核對批號和待驗單，再把能出貨的數量交給下一班。考試會換一張工單，看你能不能自己判斷。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://teddashh.github.io/Training-System/demo/?lang=zh-TW&amp;course=handover">試做交班課 →</a>
+        <a class="btn" href="https://github.com/teddashh/Training-System">GitHub 原始碼 ↗</a>
+      </div>
+      <p class="note">免安裝，使用模擬資料。請勿填入真實員工或客戶資料。</p>
+    </div>
+    <figure>
+      <a class="shot" href="handover.png"><img src="handover.png" width="1280" height="835" alt="交班課實際畫面。移動滑桿，核對已驗收和待判件數。點圖放大"></a>
+      <figcaption>消失的十二件 · 第一節　分清楚「已組裝」和「可出貨」</figcaption>
+    </figure>
+  </div>
+</header>
+<section class="wrap">
+  <h2>從一張工單，走完上課到考核</h2>
+  <ol class="grid">
+    <li><b>01</b><h3>先把貨對清楚</h3><p>拖動滑桿到推車上的數量，再看待驗架上的標籤。兩批貨的工單號碼相同嗎？</p></li>
+    <li><b>02</b><h3>把交班重點帶走</h3><p>讀完三節教材，下載工作檢核表。先做不計分的情境練習，答錯就回到相關範例。</p></li>
+    <li><b>03</b><h3>換張工單試身手</h3><p>按「確認完課」和「儲存並關閉」，回課程卡查看應試須知。新工單多了重工品，這次能放行幾件？</p></li>
+  </ol>
+  <details><summary>看第一張工單的判斷依據</summary>
+    <p>3 號推車上有 108 件合格品，待驗架第 2 層另有 12 件待判品。兩邊加起來剛好是 120 件。核對工單 A17 和品管放行紀錄後，交班時分開填寫合格和待判數量。</p>
+  </details>
+</section>
+<section class="wrap gallery">
+  <h2>同一個人，出席、完課和考試分開看</h2>
+  <div class="grid">
+    <article>
+      <a class="shot" href="draft.png"><img loading="lazy" src="draft.png" width="1080" height="1350" alt="點圖放大，對照生管原文和 AI 草稿中的交期"></a>
+      <div><h3>把現場情境做成教材</h3><p>原文是樣品確認後預計出貨，AI 卻保證當天到貨。讓學員逐欄找出差異。</p><a href="https://teddashh.github.io/Training-System/demo/?lang=zh-TW&amp;course=ai">試做 AI 校稿課 ↗</a></div>
+    </article>
+    <article>
+      <a class="shot" href="workshop.png"><img loading="lazy" src="workshop.png" width="1080" height="1350" alt="點圖放大，工作坊報名、出席和點名單匯出"></a>
+      <div><h3>實體課按梯次點名</h3><p>上午班和下午班各有一張名單。查報名、記出缺席，再匯出 PDF 或 Excel 點名單。</p></div>
+    </article>
+    <article>
+      <a class="shot" href="report.png"><img loading="lazy" src="report.png" width="1080" height="1350" alt="點圖放大，按部門查看課程完成率和考試通過率"></a>
+      <div><h3>找出誰還需要複習</h3><p>課看完了，考試可能還沒過。主管可以分開查看兩種比率，學員能從錯題回到對應教材。</p></div>
+    </article>
+  </div>
+  <div class="overview"><strong>十張畫面看完整流程</strong><a href="overview-zh.png">繁體中文 ↗</a><a href="overview-en.png" lang="en">English ↗</a></div>
+</section>
+<section class="start">
+  <div class="wrap">
+    <h2>帶回公司，從一門內訓開始</h2>
+    <p>用 Studio 編輯自家教材，或匯入 SCORM 1.2、2004 課程。設定報名梯次，從題庫抽題，再分別發布課程和考試。示範試卷附有公開解答，正式考核前記得換題。</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/teddashh/Training-System/blob/main/docs/README.zh-TW.md">查看繁中自架指南 ↗</a>
+      <a class="btn" href="SKILL.md" download>下載技能書 ↓</a>
+    </div>
+    <p class="note">原作 <a href="https://github.com/teddashh/Training-System">teddashh / Training-System</a> · <a href="https://github.com/teddashh/Training-System/tree/68e365c9a2603fdb9ef786dea14f5f1ae645d8e4">收錄版本 68e365c</a><br>新程式碼採 <a href="https://github.com/teddashh/Training-System/blob/main/LICENSE">BSD 3-Clause</a>。保留的上游程式碼依各自的<a href="https://github.com/teddashh/Training-System/blob/main/THIRD_PARTY_NOTICES.md">第三方聲明</a>使用。</p>
+  </div>
+</section>
+</main>
+<footer class="wrap foot"><a href="../../">FreeTWAI 專案目錄</a><a href="https://freetwai.com/">前往自由工坊 ↗</a></footer>
+</body>
+</html>
