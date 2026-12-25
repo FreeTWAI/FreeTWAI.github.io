@@ -51,7 +51,6 @@ test('static site build validates metadata, syntax, and internal assets', async 
 
   const pages = [
     { path: 'dist/index.html', dir: 'dist' },
-    { path: 'dist/skills/training-system/index.html', dir: 'dist/skills/training-system' },
     { path: join('dist', privacy.path, 'index.html'), dir: join('dist', privacy.path) }
   ];
 
@@ -122,20 +121,4 @@ test('static site build validates metadata, syntax, and internal assets', async 
       }
     }
   }
-});
-
-test('the public skill links to the handover course, source, download and real share card', async t => {
-  const {root, build} = await fixture(t);
-  await build();
-  const directory = join(root, 'dist/skills/training-system');
-  const html = await readFile(join(directory, 'index.html'), 'utf8');
-  assert.match(await readFile(join(root, 'dist/index.html'), 'utf8'), /href="skills\/training-system\/"/);
-  assert.ok(html.includes('https://teddashh.github.io/Training-System/demo/?lang=zh-TW&amp;course=handover'));
-  assert.ok(html.includes('href="https://github.com/teddashh/Training-System"'));
-  assert.match(html, /href="SKILL.md" download/);
-  assert.match(await readFile(join(directory, 'SKILL.md'), 'utf8'), /name: training-system/);
-  assert.ok(html.includes('https://freetwai.github.io/skills/training-system/share.png'));
-  const card = await readFile(join(directory, 'share.png'));
-  assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630]);
-  assert.doesNotMatch(html, /<(script|form|iframe)\b/i);
 });

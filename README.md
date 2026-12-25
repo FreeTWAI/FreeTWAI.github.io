@@ -44,7 +44,3 @@ Deployment is automated via GitHub Actions in `.github/workflows/pages.yml`.
 
 ### Asset Optimization Pipeline
 There is currently no automated asset optimization pipeline (e.g., image compression or JS/CSS minification) since the project outputs minimal, statically generated HTML.
-
-## Public skill guides
-
-[Training System](https://freetwai.github.io/skills/training-system/) includes a hands-on lesson, the author's product screenshots, a downloadable guide and links to the public demo and source. The build copies `src/skills/training-system/` to the same path under `dist/`. This static guide does not grant membership or create a record in the platform catalog.
